@@ -168,7 +168,7 @@ experience:
 education:
   - degree: Ph.D., Electrical and Computer Engineering
     school: University of Massachusetts Amherst
-    start: 2026-09
+    start: 2023-08
     end: 2028-05
     expected: true
     detail: Advisor Bashima Islam. Began at Worcester Polytechnic Institute in Aug 2023; transferred with the lab in 2026.
@@ -181,7 +181,7 @@ education:
     school: Bangladesh University of Engineering and Technology
     start: 2016-02
     end: 2021-02
-    detail: "Thesis: Audiovisual emotion recognition using a multi-head attention network, advised by Celia Shahnaz."
+    detail: "Thesis: Audiovisual emotion recognition using multi-head attention based neural network, advised by Celia Shahnaz."
 
 
 awards:
