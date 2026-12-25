@@ -1,11 +1,11 @@
-// Build the site, print the CVs and the résumé, check page counts, rebuild.
-//   npm run cv                  # writes public/cv.pdf and the tailored PDFs
+// Build the site, print the CV and the résumé, check page counts, rebuild.
+//   npm run cv                  # writes public/cv.pdf, and the private copies in CV_OUT
 //   npm run cv -- --png DIR     # also writes page PNGs for checking
 // Environment:
 //   CV_PYTHON      Python with playwright and pypdfium2
 //                  (default: ~/site-sources/.venv/bin/python, else python3)
-//   CV_OUT         folder for the tailored CVs and résumé (default: ~/applications)
-//   CV_REFERENCES  references JSON for the tailored CVs
+//   CV_OUT         folder for the CV with references and the résumé (default: ~/applications)
+//   CV_REFERENCES  references JSON for the private CV
 //                  (default: references.json in CV_OUT, if it exists)
 // Nothing is replaced unless every PDF has the expected number of pages.
 import { spawn } from "node:child_process";
@@ -29,8 +29,7 @@ const pngArgs = pngAt === -1 ? [] : ["--png", resolve(process.argv[pngAt + 1] ??
 
 const docs = [
   { page: "cv-print", pages: 2, dest: join(root, "public/cv.pdf"), extra: [] },
-  { page: "cv-print-health", pages: 2, dest: join(outDir, "cv-health.pdf"), extra: refArgs },
-  { page: "cv-print-cps", pages: 2, dest: join(outDir, "cv-cps.pdf"), extra: refArgs },
+  { page: refArgs.length ? "cv-print-refs" : "cv-print", pages: 2, dest: join(outDir, "cv.pdf"), extra: refArgs, name: "cv-refs" },
   { page: "resume-print", pages: 1, dest: join(outDir, "resume.pdf"), extra: [] },
 ];
 
@@ -45,14 +44,14 @@ const tmp = mkdtempSync(join(tmpdir(), "cv-"));
 try {
   await build();
   const results = await Promise.allSettled(docs.map((d) => run(python, [
-    join(root, "scripts/make_cv.py"), "--page", d.page, "--out", join(tmp, `${d.page}.pdf`),
+    join(root, "scripts/make_cv.py"), "--page", d.page, "--out", join(tmp, `${d.name ?? d.page}.pdf`),
     "--expect-pages", String(d.pages), ...d.extra, ...pngArgs,
   ])));
   const failed = docs.filter((_, i) => results[i].status === "rejected").map((d) => d.page);
   if (failed.length) throw new Error(`failed: ${failed.join(", ")}. No PDF was replaced.`);
   mkdirSync(outDir, { recursive: true });
   for (const d of docs) {
-    copyFileSync(join(tmp, `${d.page}.pdf`), d.dest);
+    copyFileSync(join(tmp, `${d.name ?? d.page}.pdf`), d.dest);
     console.log(`wrote ${d.dest}`);
   }
   await build();

@@ -1,13 +1,13 @@
 ---
-// The CV body, shared by the full CV and its tailored variants.
-// `interests` replaces the research interests line; everything else comes
-// from the same YAML and BibTeX as the website.
+// The CV body, from the same YAML and BibTeX as the website.
+// `refsNote` adds "Available on request"; cv-print-refs leaves it out because
+// make_cv.py adds the references from a private file.
 import "../styles/global.css";
 import "../styles/print.css";
 import { profile, publications, month } from "../lib/data.js";
 import { authors, venue, details } from "../lib/bib.js";
 
-const { interests = profile.research_interests, title = `${profile.full_name} CV`, refsNote = false } = Astro.props;
+const { title = `${profile.full_name} CV`, refsNote = false } = Astro.props;
 const span = (s, e) => `${month(s)} – ${month(e)}`.replace("present", "Present");
 const papers = publications.filter((p) => !["misc", "mastersthesis"].includes(p.type));
 const isShort = (p) => /Workshop|Companion/.test(p.booktitle ?? "");
@@ -46,7 +46,7 @@ const host = profile.links;
 
   <section>
     <h2>Research interests</h2>
-    <p class="summary">{interests}</p>
+    <p class="summary">{profile.research_interests}</p>
   </section>
 
   <section>

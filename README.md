@@ -31,4 +31,4 @@ npm run cv                         # builds, writes every PDF, rebuilds
 npm run cv -- --png /tmp/cv-check  # also writes page PNGs to check
 ```
 
-This writes `public/cv.pdf`, and the two tailored CVs and the résumé to `~/applications/`. It fails without replacing any PDF if a CV is not two US Letter pages or the résumé is not one. Set `CV_PYTHON` to choose the Python; the other settings are at the top of `scripts/build_cv.mjs`.
+This writes `public/cv.pdf`, and a copy of the CV with references and the résumé to `~/applications/`. It fails without replacing any PDF if a CV is not two US Letter pages or the résumé is not one. Set `CV_PYTHON` to choose the Python; the other settings are at the top of `scripts/build_cv.mjs`.
