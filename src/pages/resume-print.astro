@@ -1,6 +1,7 @@
 ---
 // One-page résumé for engineering-titled internships. Not linked from the site;
-// printed by scripts/make_cv.py. Selected papers only; older roles dropped.
+// printed by scripts/make_cv.py. Selected papers only; the first four
+// bullets for the current role, two for earlier ones.
 import "../styles/global.css";
 import "../styles/print.css";
 import { profile, publications, month } from "../lib/data.js";
@@ -9,8 +10,6 @@ import { authors, venue } from "../lib/bib.js";
 const span = (s, e) => `${month(s)} – ${month(e)}`.replace("present", "Present");
 const host = profile.links;
 const jobs = profile.experience.filter((x) => x.start >= "2021-01");
-// The UMass role already covers the Bosch collaboration, so the résumé skips that repeat.
-const skip = (p) => p.startsWith("Continued the project as a collaboration");
 const selected = publications.filter((p) => p.selected === "true");
 const edu = profile.education;
 ---
@@ -54,7 +53,7 @@ const edu = profile.education;
     {jobs.map((x) => (
       <div class="entry">
         <div class="row"><span><strong>{x.title}, {x.org}</strong><span class="sub">, {x.place}</span></span><span class="date">{span(x.start, x.end)}</span></div>
-        <ul>{x.points.filter((p) => !skip(p)).slice(0, 2).map((p) => <li>{p}</li>)}</ul>
+        <ul>{x.points.slice(0, x.end === "present" ? 4 : 2).map((p) => <li>{p}</li>)}</ul>
       </div>
     ))}
   </section>

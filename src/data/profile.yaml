@@ -16,7 +16,7 @@ institution_url: https://www.umass.edu/
 advisor: Bashima Islam
 advisor_url: https://bashlab.github.io
 lab: BASH Lab
-status: Open to postdoctoral and industry research roles. PhD expected May 2028.
+status: Looking for research internships for summer 2027. PhD expected May 2028.
 
 email: sasifimran@umass.edu
 phone: "+1 774-535-9860"
@@ -29,12 +29,14 @@ links:
 cv: /cv.pdf
 
 about: >-
-  At UMass Amherst I estimate blood pressure from graphene electronic tattoos with
-  the Kireev Lab, and I work on finding faults in industrial control software
-  from sensor and camera data with Bosch Research. Before that, at WPI, I built LLaSA, a language model
-  that reasons about human activity from IMU data, and JOLT, a training method that
-  keeps early-exit networks within a compute budget. Before my PhD I spent two and
-  a half years shipping speech and conversational AI at Hishab.
+  At UMass Amherst, I work on estimating cuffless blood pressure from graphene
+  electronic tattoos, identifying whether a person is responding to acute stress as
+  a challenge or a threat, and detecting attention lapses during meditation. I also
+  work with Bosch Research on finding faults in industrial control software from
+  sensor and camera data. Before that, at WPI, I built LLaSA, a language model that
+  reasons about human activity from IMU data, and JOLT, a training method that keeps
+  early-exit networks within a compute budget. Before my PhD I spent two and a half
+  years shipping speech and conversational AI at Hishab.
 
 # Research directions, in display order. kind "application" is a problem area,
 # kind "method" is a supporting technique. The hero trace draws one segment each.
@@ -48,14 +50,20 @@ directions:
       Estimating physiological state that a wearable cannot measure directly, with
       models a clinician can inspect.
     body: >-
-      With the Kireev Lab at UMass Amherst, I estimate blood pressure from graphene
-      electronic tattoo patches with physics-informed and tree-based models, to track
-      blood pressure continuously without a cuff. Our PhysioNet Challenge 2026 entry
-      screens for future cognitive impairment from overnight sleep studies using
-      interpretable sleep features aligned to the scored hospital. On the hidden test
-      set it scored 0.678 age-conditioned AUROC, 10th of 42 teams. Earlier, I
-      predicted hypoxemia severity in
-      hospital in-patients from the photoplethysmograph.
+      With the Kireev Lab at UMass Amherst, I estimate cuffless blood pressure from
+      graphene electronic tattoo sensors using physics-informed models and tabular
+      and health foundation models. With the Social Stress Lab at the University of
+      Rochester, I work on identifying whether a person is responding to acute
+      stress as a challenge, when they feel able to cope, or a threat, when the
+      demands feel greater than their resources, from ECG and impedance
+      cardiography. With collaborators at Columbia University and Carnegie Mellon
+      University, I work on detecting lapses of breath attention during meditation
+      from respiration, heart rate and motion signals. Our PhysioNet Challenge 2026
+      entry screens for future cognitive impairment from overnight sleep studies
+      using interpretable sleep features aligned to the scored hospital. On the
+      hidden test set it scored 0.678 age-conditioned AUROC, 10th of 42 teams.
+      Earlier, I predicted hypoxemia severity in hospital in-patients from the
+      photoplethysmograph.
   - id: cps
     kind: application
     title: Industrial cyber-physical systems
@@ -66,10 +74,10 @@ directions:
       without instrumenting the controller.
     body: >-
       With Bosch Research, I work on finding faults in industrial control software
-      from sensor and camera data, without adding logging to the deployed controller.
-      During my Bosch internship I built a contrastive model
-      linking four modalities from an industrial control testbed (vision, sensor,
-      program trace and text data) for language-guided few-shot state classification.
+      from sensor and camera data, without adding logging to the deployed
+      controller. During my Bosch internship I built a contrastive model linking
+      four modalities from an industrial control testbed (vision, sensor, program
+      trace and text data) for language-guided few-shot state classification.
   - id: language
     kind: method
     title: Explaining sensor data in language
@@ -104,12 +112,12 @@ directions:
 
 research_interests: >-
   Interpretable and physics-informed machine learning for sensor data; wearable
-  health sensing, including cuffless blood pressure and sleep-based cognitive
-  screening; industrial cyber-physical systems; language models grounded in sensor
+  health sensing, including cuffless blood pressure, acute stress, attention and
+  sleep-based cognitive screening; industrial cyber-physical systems; language models grounded in sensor
   data; efficient on-device inference.
 research_interests_health: >-
   Interpretable and physics-informed machine learning for wearable health sensing;
-  cuffless blood pressure estimation; sleep-based cognitive screening; biosignals
+  cuffless blood pressure estimation; acute stress and attention sensing; sleep-based cognitive screening; biosignals
   (PPG, bioimpedance, IMU); language models grounded in sensor data; efficient
   on-device inference; industrial cyber-physical systems.
 research_interests_cps: >-
@@ -139,9 +147,11 @@ experience:
     end: present
     place: Amherst, MA
     points:
-      - Estimating blood pressure from graphene electronic tattoo bioimpedance with physics-informed and tree-based models, with the Kireev Lab.
-      - Finding faults in industrial control software from sensor and camera data with Bosch Research.
-      - Placed 10th of 42 teams in the PhysioNet Challenge 2026 with interpretable sleep features for predicting future cognitive impairment (0.678 age-conditioned AUROC on the hidden test set; CinC 2026, accepted).
+      - Estimating cuffless blood pressure from graphene electronic tattoo sensors using physics-informed models and tabular and health foundation models, with the Kireev Lab.
+      - Identifying whether a person is responding to acute stress as a challenge or a threat from ECG and impedance cardiography, with the Social Stress Lab at the University of Rochester.
+      - Detecting lapses of breath attention during meditation from respiration, heart rate and motion signals, with collaborators at Columbia University and Carnegie Mellon University.
+      - Finding faults in industrial control software from sensor and camera data with Bosch Research, continuing my 2025 internship project.
+      - Predicted future cognitive impairment from overnight sleep studies using interpretable features, for the PhysioNet Challenge 2026 (10th of 42 teams; first-author paper at Computing in Cardiology 2026).
   - org: Robert Bosch LLC, Bosch Research
     title: AI for Cyber-Physical Systems Intern
     start: 2025-05

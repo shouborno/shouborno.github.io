@@ -27,8 +27,8 @@ npm run build    # static site in dist/
 
 ```sh
 pip install playwright pypdfium2 && playwright install chromium
-npm run build
-python scripts/make_cv.py --png /tmp/cv-check   # writes public/cv.pdf, plus page PNGs to check
+npm run cv                         # builds, writes every PDF, rebuilds
+npm run cv -- --png /tmp/cv-check  # also writes page PNGs to check
 ```
 
-Rebuild the site afterwards so `dist/` carries the new PDF. The layout is tuned to two US Letter pages.
+This writes `public/cv.pdf`, and the two tailored CVs and the résumé to `~/applications/`. It fails without replacing any PDF if a CV is not two US Letter pages or the résumé is not one. Set `CV_PYTHON` to choose the Python; the other settings are at the top of `scripts/build_cv.mjs`.

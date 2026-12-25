@@ -5,7 +5,7 @@ import { profile, publications } from "../lib/data.js";
 
 const topics = [
   ["all", "All"],
-  ...profile.directions.map((d) => [d.id, d.title]),
+  ...profile.directions.filter((d) => publications.some((p) => p.topic === d.id)).map((d) => [d.id, d.title]),
 ];
 ---
 <Base title="Publications">

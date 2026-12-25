@@ -1,6 +1,6 @@
 """Print the /cv-print page to public/cv.pdf with headless Chromium.
 
-Run after `npm run build`:
+`npm run cv` calls this for every print page. To print one, run after `npm run build`:
     python scripts/make_cv.py            # writes public/cv.pdf
     python scripts/make_cv.py --png DIR  # also writes page PNGs for checking
     python scripts/make_cv.py --page resume-print --out ~/applications/resume.pdf
@@ -26,6 +26,7 @@ def main():
     ap.add_argument("--references", type=Path,
                     help="JSON list of {name, title, relation, email}; added as a final section. "
                          "Kept outside this public repo so referee emails are never published.")
+    ap.add_argument("--expect-pages", type=int, help="exit with an error on any other page count")
     args = ap.parse_args()
 
     srv = http.server.ThreadingHTTPServer(
@@ -70,6 +71,8 @@ def main():
         args.png.mkdir(parents=True, exist_ok=True)
         for i, page in enumerate(doc):
             page.render(scale=1.6).to_pil().save(args.png / f"{args.page}-{i + 1}.png")
+    if args.expect_pages and len(doc) != args.expect_pages:
+        raise SystemExit(f"{args.page}: {len(doc)} pages, expected {args.expect_pages}")
 
 
 if __name__ == "__main__":
