@@ -150,7 +150,6 @@ experience:
     place: Amherst, MA
     points:
       - Estimating cuffless blood pressure from graphene electronic tattoo sensors using physics-informed models and tabular and health foundation models, with the Kireev Lab.
-      - Trained models on interpretable features from 6,600 overnight sleep studies to predict future cognitive impairment at an unseen hospital, for the PhysioNet Challenge 2026 (first-author paper at Computing in Cardiology 2026).
       - Developing methods to identify, from ECG and impedance cardiography, whether a person is responding to acute stress as a challenge or a threat, with the Social Stress Lab at the University of Rochester.
       - Developing methods to detect lapses of breath attention during meditation from respiration, heart rate and motion signals, with collaborators at Columbia University and Carnegie Mellon University.
       - Finding faults in industrial control software from sensor and camera data with Bosch Research, continuing my 2025 internship project.
