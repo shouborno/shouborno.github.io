@@ -1,6 +1,6 @@
 """Print the /cv-print page to public/cv.pdf with headless Chromium.
 
-`npm run cv` calls this for every print page. To print one, run after `npm run build`:
+`npm run cv` calls this for every print page. To print one, run after `PRINT_PAGES=1 npm run build`:
     python scripts/make_cv.py            # writes public/cv.pdf
     python scripts/make_cv.py --png DIR  # also writes page PNGs for checking
     python scripts/make_cv.py --page resume-print --out ~/applications/resume.pdf

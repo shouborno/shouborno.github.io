@@ -10,13 +10,6 @@ import { authors, venue, details } from "../lib/bib.js";
 const { title = `${profile.full_name} CV`, refsNote = false } = Astro.props;
 const span = (s, e) => `${month(s)} – ${month(e)}`.replace("present", "Present");
 const papers = publications.filter((p) => !["misc", "mastersthesis"].includes(p.type));
-const isShort = (p) => /Workshop|Companion/.test(p.booktitle ?? "");
-const groups = [
-  ["Under review", papers.filter((p) => p.status === "under review")],
-  ["Journal articles", papers.filter((p) => !p.status && p.type === "article")],
-  ["Conference papers", papers.filter((p) => p.status !== "under review" && p.type === "inproceedings" && !isShort(p))],
-  ["Workshop and short papers", papers.filter((p) => p.type === "inproceedings" && isShort(p))],
-];
 const patents = publications.filter((p) => p.type === "misc");
 const host = profile.links;
 ---
@@ -71,28 +64,24 @@ const host = profile.links;
 
   <section>
     <h2>Publications</h2>
-    {groups.map(([heading, list]) => list.length > 0 && (
-      <div class="pubgroup">
-        <h3>{heading}</h3>
-        <ul class="pubs">
-          {list.map((p) => (
-            <li>
-              {authors(p, profile.self_names).map((a, i, all) => (
-                <Fragment>{a.self ? <strong>{a.name}</strong> : a.name}{i < all.length - 1 ? ", " : ". "}</Fragment>
-              ))}
-              <span class="ptitle">{p.title}.</span>{" "}
-              <em>{venue(p)}</em>{details(p) ? `, ${details(p)}` : ""}{p.status ? "" : `, ${p.year}`}.
-              {p.status === "accepted" && <span class="flag"> Accepted, {p.year}.</span>}
-              {p.code && <a class="code" href={p.code}>[{p.codelabel ?? "code"}]</a>}
-            </li>
+    <ul class="pubs">
+      {papers.map((p) => (
+        <li>
+          {authors(p, profile.self_names).map((a, i, all) => (
+            <Fragment>{a.self ? <strong>{a.name}</strong> : a.name}{i < all.length - 1 ? ", " : ". "}</Fragment>
           ))}
-        </ul>
-      </div>
-    ))}
+          <span class="ptitle">{p.title}.</span>{" "}
+          <em>{venue(p)}</em>{details(p) ? `, ${details(p)}` : ""}{p.status ? "" : `, ${p.year}`}.
+          {p.status === "under review" && <span class="flag"> Under review.</span>}
+          {p.status === "accepted" && <span class="flag"> Accepted, {p.year}.</span>}
+          {p.code && <a class="code" href={p.code}>[{p.codelabel ?? "code"}]</a>}
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section>
-    <h2>Patent</h2>
+    <h2>Patent application</h2>
     {patents.map((p) => (
       <p class="plain">
         {authors(p, profile.self_names).map((a, i, all) => (

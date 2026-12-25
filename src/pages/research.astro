@@ -15,7 +15,7 @@ import { profile, publications } from "../lib/data.js";
         {d.kind !== all[i - 1]?.kind && <p class="kind ui">{d.kind === "application" ? "Application" : "Supporting method"}</p>}
         <h2>{d.title}</h2>
         <p class="summary">{d.summary}</p>
-        <p>{d.body}</p>
+        {[d.body].flat().map((t) => <p>{t}</p>)}
         {pubs.length > 0 && (
           <ul class="dated">
             {pubs.map((p) => (

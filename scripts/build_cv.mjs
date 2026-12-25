@@ -33,16 +33,16 @@ const docs = [
   { page: "resume-print", pages: 1, dest: join(outDir, "resume.pdf"), extra: [] },
 ];
 
-const run = (cmd, args) => new Promise((ok, fail) => {
-  spawn(cmd, args, { cwd: root, stdio: "inherit" })
+const run = (cmd, args, env = {}) => new Promise((ok, fail) => {
+  spawn(cmd, args, { cwd: root, stdio: "inherit", env: { ...process.env, ...env } })
     .on("error", fail)
     .on("close", (code) => (code === 0 ? ok() : fail(new Error(`${cmd} ${args[0]} exited with ${code}`))));
 });
-const build = () => run(process.execPath, [join(root, "node_modules/astro/astro.js"), "build"]);
+const build = (env) => run(process.execPath, [join(root, "node_modules/astro/astro.js"), "build"], env);
 
 const tmp = mkdtempSync(join(tmpdir(), "cv-"));
 try {
-  await build();
+  await build({ PRINT_PAGES: "1" });
   const results = await Promise.allSettled(docs.map((d) => run(python, [
     join(root, "scripts/make_cv.py"), "--page", d.page, "--out", join(tmp, `${d.name ?? d.page}.pdf`),
     "--expect-pages", String(d.pages), ...d.extra, ...pngArgs,

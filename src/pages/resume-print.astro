@@ -1,7 +1,7 @@
 ---
 // One-page résumé for engineering-titled internships. Not linked from the site;
-// printed by scripts/make_cv.py. Selected papers only; the first four
-// bullets for the current role, two for earlier ones.
+// printed by scripts/make_cv.py. Selected papers only; all bullets
+// for the current role, two for earlier ones.
 import "../styles/global.css";
 import "../styles/print.css";
 import { profile, publications, month } from "../lib/data.js";
@@ -38,7 +38,7 @@ const edu = profile.education;
 
   <section>
     <h2>Summary</h2>
-    <p class="summary">{profile.tagline.replace("My research develops", "PhD researcher developing")} Previously 2.5 years as a production ML engineer.</p>
+    <p class="summary">{profile.resume_summary}</p>
   </section>
 
   <section>
@@ -53,7 +53,7 @@ const edu = profile.education;
     {jobs.map((x) => (
       <div class="entry">
         <div class="row"><span><strong>{x.title}, {x.org}</strong><span class="sub">, {x.place}</span></span><span class="date">{span(x.start, x.end)}</span></div>
-        <ul>{x.points.slice(0, x.end === "present" ? 4 : 2).map((p) => <li>{p}</li>)}</ul>
+        <ul>{x.points.slice(0, x.end === "present" ? undefined : 2).map((p) => <li>{p}</li>)}</ul>
       </div>
     ))}
   </section>

@@ -7,16 +7,20 @@ full_name: S. A. I. Shouborno
 self_names: ["Shouborno, S. A. I.", "Imran, S. A.", "Imran, Sheikh Asif"]
 
 tagline: >-
-  My research develops interpretable machine learning methods that infer what
-  sensors cannot measure directly, such as blood pressure from a skin-worn patch or
-  faults in industrial control software from sensor and camera data.
+  I work on machine learning for wearable health sensing. I'm interested in models
+  that people can interpret and that run on small devices.
+# Summary at the top of the one-page résumé
+resume_summary: >-
+  PhD researcher working on interpretable and multimodal machine learning for
+  wearable health sensing. Moved from WPI to UMass with my advisor's lab in 2026.
+  Previously 2.5 years as a production ML engineer.
 role: PhD candidate in Electrical and Computer Engineering
 institution: University of Massachusetts Amherst
 institution_url: https://www.umass.edu/
 advisor: Bashima Islam
 advisor_url: https://bashlab.github.io
 lab: BASH Lab
-status: Looking for research internships for summer 2027. PhD expected May 2028.
+status: Looking for summer 2027 research internships in health sensing, multimodal learning or on-device ML. PhD expected May 2028.
 
 email: sasifimran@umass.edu
 phone: "+1 774-535-9860"
@@ -28,15 +32,19 @@ links:
   orcid: https://orcid.org/0000-0002-2403-3080
 cv: /cv.pdf
 
-about: >-
-  At UMass Amherst, I work on estimating cuffless blood pressure from graphene
-  electronic tattoos, identifying whether a person is responding to acute stress as
-  a challenge or a threat, and detecting attention lapses during meditation. I also
-  work with Bosch Research on finding faults in industrial control software from
-  sensor and camera data. Before that, at WPI, I built LLaSA, a language model that
-  reasons about human activity from IMU data, and JOLT, a training method that keeps
-  early-exit networks within a compute budget. Before my PhD I spent two and a half
-  years shipping speech and conversational AI at Hishab.
+# One item per paragraph
+about:
+  - >-
+    My current projects are on estimating blood pressure from graphene electronic
+    tattoos, identifying whether a person is responding to acute stress as a challenge
+    or a threat, and detecting attention lapses during meditation. I also work with
+    Bosch Research, where I interned in 2025, on finding faults in industrial control
+    software from sensor and camera data.
+  - >-
+    Earlier, I built LLaSA, a language model that answers questions about human activity
+    from IMU data, and JOLT, a training method for early-exit networks that helps them
+    stay close to a compute budget. Before my PhD, I spent two and a half years as an ML
+    engineer working on speech and conversational AI.
 
 # Research directions, in display order. kind "application" is a problem area,
 # kind "method" is a supporting technique. The hero trace draws one segment each.
@@ -47,23 +55,27 @@ directions:
     trace: pulse
     label: Health
     summary: >-
-      Estimating physiological state that a wearable cannot measure directly, with
-      models a clinician can inspect.
-    body: >-
-      With the Kireev Lab at UMass Amherst, I estimate cuffless blood pressure from
-      graphene electronic tattoo sensors using physics-informed models and tabular
-      and health foundation models. With the Social Stress Lab at the University of
-      Rochester, I work on identifying whether a person is responding to acute
-      stress as a challenge, when they feel able to cope, or a threat, when the
-      demands feel greater than their resources, from ECG and impedance
-      cardiography. With collaborators at Columbia University and Carnegie Mellon
-      University, I work on detecting lapses of breath attention during meditation
-      from respiration, heart rate and motion signals. Our PhysioNet Challenge 2026
-      entry screens for future cognitive impairment from overnight sleep studies
-      using interpretable sleep features aligned to the scored hospital. On the
-      hidden test set it scored 0.678 age-conditioned AUROC, 10th of 42 teams.
-      Earlier, I predicted hypoxemia severity in hospital in-patients from the
-      photoplethysmograph.
+      Estimating health states that a wearable cannot measure directly.
+    body: # one item per paragraph
+      - >-
+        With the Kireev Lab at UMass Amherst, I estimate cuffless blood pressure from
+        graphene electronic tattoo sensors using physics-informed models and tabular and
+        health foundation models.
+      - >-
+        With the Social Stress Lab at the University of Rochester, I work on identifying
+        whether a person is responding to acute stress as a challenge, when they feel
+        able to cope, or a threat, when the demands feel greater than their resources,
+        from ECG and impedance cardiography.
+      - >-
+        With collaborators at Columbia University and Carnegie Mellon University, I work
+        on detecting lapses of breath attention during meditation from respiration, heart
+        rate and motion signals.
+      - >-
+        Our PhysioNet Challenge 2026 entry predicts future cognitive impairment from
+        overnight sleep studies at a hospital the model was not trained on. It uses
+        interpretable sleep features with a tabular foundation model and gradient-boosted
+        trees. On the hidden test set it scored 0.678 age-conditioned AUROC. Earlier, I
+        predicted hypoxemia severity in hospital in-patients from the photoplethysmograph.
   - id: cps
     kind: application
     title: Industrial cyber-physical systems
@@ -111,16 +123,16 @@ directions:
       teaching assistant for the graduate course On-Device Deep Learning.
 
 research_interests: >-
-  Interpretable machine learning for sensor data; wearable
-  health sensing, including cuffless blood pressure, acute stress, attention and
-  sleep-based cognitive screening; industrial cyber-physical systems; language models grounded in sensor
-  data; efficient on-device inference.
+  Wearable health sensing, interpretable machine learning, multimodal learning,
+  language models for sensor data, on-device machine learning, cyber-physical systems
 
 news:
+  - date: 2026-12
+    text: JOLT, our budgeted early-exit method, was published in the ICTAI 2026 proceedings.
   - date: 2026-09
-    text: JOLT, our budgeted early-exit method, was accepted at ICTAI 2026.
+    text: Our PhysioNet Challenge 2026 paper was accepted at Computing in Cardiology.
   - date: 2026-09
-    text: Continued my PhD at UMass Amherst with Bashima Islam's lab.
+    text: Moved to UMass Amherst with Bashima Islam's lab to continue my PhD.
   - date: 2026-07
     text: Concord, on agreement-aware LLM evaluation, appeared at the GEM workshop.
   - date: 2025-12
@@ -138,10 +150,10 @@ experience:
     place: Amherst, MA
     points:
       - Estimating cuffless blood pressure from graphene electronic tattoo sensors using physics-informed models and tabular and health foundation models, with the Kireev Lab.
-      - Identifying whether a person is responding to acute stress as a challenge or a threat from ECG and impedance cardiography, with the Social Stress Lab at the University of Rochester.
-      - Detecting lapses of breath attention during meditation from respiration, heart rate and motion signals, with collaborators at Columbia University and Carnegie Mellon University.
+      - Trained models on interpretable features from 6,600 overnight sleep studies to predict future cognitive impairment at an unseen hospital, for the PhysioNet Challenge 2026 (first-author paper at Computing in Cardiology 2026).
+      - Developing methods to identify, from ECG and impedance cardiography, whether a person is responding to acute stress as a challenge or a threat, with the Social Stress Lab at the University of Rochester.
+      - Developing methods to detect lapses of breath attention during meditation from respiration, heart rate and motion signals, with collaborators at Columbia University and Carnegie Mellon University.
       - Finding faults in industrial control software from sensor and camera data with Bosch Research, continuing my 2025 internship project.
-      - Predicted future cognitive impairment from overnight sleep studies using interpretable features, for the PhysioNet Challenge 2026 (10th of 42 teams; first-author paper at Computing in Cardiology 2026).
   - org: Robert Bosch LLC, Bosch Research
     title: AI for Cyber-Physical Systems Intern
     start: 2025-05
@@ -155,8 +167,8 @@ experience:
     end: 2026-08
     place: Worcester, MA
     points:
-      - Developed LLaSA, a sensor-aware LLM that answers questions about human activity from IMU data and outperforms GPT-3.5 and GPT-4o-mini, with 235,661 released training pairs (SensorCap and OpenSQA).
-      - Developed JOLT, an early-exit training method that ranked first of 11 methods across 7 datasets under compute budgets.
+      - Developed LLaSA, a multimodal LLM that uses a self-supervised IMU encoder to answer questions about human activity and outperforms GPT-3.5 and GPT-4o-mini, and released 235,661 caption and question-answer pairs to train and evaluate it.
+      - Developed JOLT, an early-exit training method that ranked first of 11 in budget-averaged accuracy on each of 7 datasets.
       - Served as teaching assistant for the graduate course On-Device Deep Learning and three undergraduate ECE courses.
   - org: Hishab Technologies
     title: Machine Learning Engineer
